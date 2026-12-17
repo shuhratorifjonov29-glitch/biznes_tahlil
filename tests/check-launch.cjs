@@ -15,10 +15,10 @@ const findings = [];
 for (const file of walk(root)) {
   const src = fs.readFileSync(file, 'utf8');
   // blank out script/style contents, keeping newlines so line numbers stay right
-  const html = src.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, m => m.replace(/[^\n]/g, ' '));
+  const html = src.replace(/(<(script|style)\b[^>]*>)([\s\S]*?)(<\/\2>)/gi, (m, open, _t, body, close) => open + body.replace(/[^\n]/g, ' ') + close);
   const rel = path.relative(process.cwd(), file);
   html.split('\n').forEach((line, i) => {
-    for (const m of line.matchAll(/data-placeholder="([^"]*)"/g)) findings.push(`${rel}:${i + 1}: data-placeholder=${m[1]}`);
+    for (const m of line.matchAll(/data-placeholder\b(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+)))?/g)) findings.push(`${rel}:${i + 1}: data-placeholder=${m[1] ?? m[2] ?? m[3] ?? ''}`);
     for (const m of line.matchAll(TEXT)) findings.push(`${rel}:${i + 1}: ${m[0]}`);
   });
 }

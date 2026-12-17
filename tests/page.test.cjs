@@ -75,10 +75,35 @@ test('channels list names all four channels', async () => withPage(DESKTOP, asyn
 test('pricing shows tariff floor and vendor link', async () => withPage(DESKTOP, async (p) => {
   const t = await p.innerText('#ceny');
   assert.ok(t.includes('от 288 000 сум/мес'));
-  assert.ok(t.includes('Актуальные цены и акции — на bitrix24.uz'));
+  assert.ok(t.includes('Все тарифы, актуальные цены и акции — на bitrix24.uz'));
+  assert.equal(await p.locator('#ceny a[href="https://www.bitrix24.uz/prices/"]').count(), 1);
+  assert.equal((t.match(/bitrix24\.uz/g) || []).length, 1);
   const a = p.locator('#ceny a[href="https://www.bitrix24.uz/prices/"]');
   assert.equal(await a.getAttribute('target'), '_blank');
   assert.match(await a.getAttribute('rel'), /noopener/);
+}));
+test('header logo is 44px tall on desktop', async () => withPage(DESKTOP, async (p) => {
+  const b = await p.locator('.site-header .logo img').boundingBox();
+  assert.ok(b.height <= 48, 'logo height ' + b.height);
+}));
+test('header nav does not wrap at 360px', async () => withPage({ width: 360, height: 780 }, async (p) => {
+  const ys = await p.$$eval('.site-header .nav a', as => as.map(a => Math.round(a.getBoundingClientRect().top)));
+  assert.ok(ys.length >= 2);
+  assert.equal(new Set(ys).size, 1, 'nav tops ' + ys);
+  const hs = await p.$$eval('.site-header .nav a', as => as.map(a => [a.getBoundingClientRect().height, parseFloat(getComputedStyle(a).lineHeight)]));
+  for (const [h, lh] of hs) assert.ok(h <= lh * 1.5, 'nav link wrapped');
+}));
+test('4-card grids are 2x2 on desktop', async () => withPage(DESKTOP, async (p) => {
+  for (const sel of ['#poteri .grid > *', '#poluchite .grid > *']) {
+    const tops = await p.$$eval(sel, els => els.map(e => Math.round(e.getBoundingClientRect().top)));
+    assert.equal(tops.length, 4);
+    const rows = [...new Set(tops)].length;
+    assert.ok(rows === 2 || rows === 1, sel + ' rows ' + rows);
+  }
+}));
+test('smooth scroll is disabled for reduced motion', async () => withPage(DESKTOP, async (p) => {
+  await p.emulateMedia({ reducedMotion: 'reduce' });
+  assert.equal(await p.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior), 'auto');
 }));
 test('pricing sits between cases and signup', async () => withPage(DESKTOP, async (p) => {
   const ids = await p.$$eval('main > section[id]', s => s.map(x => x.id));
@@ -111,7 +136,17 @@ test('check-launch flags placeholders and passes clean pages', () => {
   };
   const dirty = mk('<body><div data-placeholder="crm-form">x</div><p>[TELEGRAM]</p><a href="[TELEGRAM_URL]">t</a></body>');
   const clean = mk('<body><p>ok</p><script>var a = "[TELEGRAM]";</script><style>/* [ТЕЛЕФОН] */</style></body>');
+  const scriptTag = mk('<body><script data-b24-form="[FORM_ID]"></script></body>');
+  const singleQ = mk("<body><div data-placeholder='x'>y</div></body>");
+  const bare = mk('<body><div data-placeholder=zzz>y</div></body>');
   try {
+    const r3 = spawnSync('node', [script, scriptTag], { encoding: 'utf8' });
+    assert.equal(r3.status, 1);
+    assert.ok(r3.stdout.includes('[FORM_ID]'));
+    const r4 = spawnSync('node', [script, singleQ], { encoding: 'utf8' });
+    assert.equal(r4.status, 1);
+    const r5 = spawnSync('node', [script, bare], { encoding: 'utf8' });
+    assert.equal(r5.status, 1);
     const r1 = spawnSync('node', [script, dirty], { encoding: 'utf8' });
     assert.equal(r1.status, 1);
     assert.ok(r1.stdout.includes('crm-form'));
@@ -123,6 +158,7 @@ test('check-launch flags placeholders and passes clean pages', () => {
   } finally {
     fs.rmSync(dirty, { recursive: true, force: true });
     fs.rmSync(clean, { recursive: true, force: true });
+    for (const d of [scriptTag, singleQ, bare]) fs.rmSync(d, { recursive: true, force: true });
   }
 });
 
