@@ -72,3 +72,56 @@ test('channels list names all four channels', async () => withPage(DESKTOP, asyn
   const t = await p.innerText('#poluchite');
   for (const c of ['Telegram', 'Instagram', 'Телефония', 'Сайт и формы']) assert.ok(t.includes(c), c);
 }));
+test('pricing shows tariff floor and vendor link', async () => withPage(DESKTOP, async (p) => {
+  const t = await p.innerText('#ceny');
+  assert.ok(t.includes('от 288 000 сум/мес'));
+  assert.ok(t.includes('Актуальные цены и акции — на bitrix24.uz'));
+  const a = p.locator('#ceny a[href="https://www.bitrix24.uz/prices/"]');
+  assert.equal(await a.getAttribute('target'), '_blank');
+  assert.match(await a.getAttribute('rel'), /noopener/);
+}));
+test('pricing sits between cases and signup', async () => withPage(DESKTOP, async (p) => {
+  const ids = await p.$$eval('main > section[id]', s => s.map(x => x.id));
+  assert.deepEqual(ids.slice(4), ['kejsy', 'ceny', 'zapis']);
+}));
+test('form section has a visible Telegram fallback', async () => withPage(DESKTOP, async (p) => {
+  assert.ok(await p.locator('#zapis .fallback a').isVisible());
+}));
+test('consent line links to policy page that loads', async () => withPage(DESKTOP, async (p) => {
+  assert.ok((await p.innerText('#zapis')).includes('Нажимая кнопку, вы соглашаетесь на обработку персональных данных'));
+  await p.locator('#zapis a[href="policy.html"]').click();
+  await p.waitForURL(/policy\.html$/);
+  assert.ok((await p.textContent('h1')).includes('Политика'));
+  assert.equal(await p.getAttribute('html', 'lang'), 'ru');
+  assert.equal(await p.getAttribute('.logo', 'href'), '/');
+}));
+test('footer has policy link and copyright', async () => withPage(DESKTOP, async (p) => {
+  const t = await p.innerText('footer');
+  assert.ok(t.includes('© 2026 Biznes Tahlil'));
+  assert.ok(await p.locator('footer a[href="policy.html"]').count() >= 1);
+}));
+test('check-launch flags placeholders and passes clean pages', () => {
+  const fs = require('node:fs'), os = require('node:os');
+  const { spawnSync } = require('node:child_process');
+  const script = path.join(__dirname, 'check-launch.cjs');
+  const mk = (html) => {
+    const d = fs.mkdtempSync(path.join(os.tmpdir(), 'launch-'));
+    fs.writeFileSync(path.join(d, 'index.html'), html);
+    return d;
+  };
+  const dirty = mk('<body><div data-placeholder="crm-form">x</div><p>[TELEGRAM]</p><a href="[TELEGRAM_URL]">t</a></body>');
+  const clean = mk('<body><p>ok</p><script>var a = "[TELEGRAM]";</script><style>/* [ТЕЛЕФОН] */</style></body>');
+  try {
+    const r1 = spawnSync('node', [script, dirty], { encoding: 'utf8' });
+    assert.equal(r1.status, 1);
+    assert.ok(r1.stdout.includes('crm-form'));
+    assert.ok(r1.stdout.includes('[TELEGRAM]'));
+    assert.ok(r1.stdout.includes('[TELEGRAM_URL]'));
+    const r2 = spawnSync('node', [script, clean], { encoding: 'utf8' });
+    assert.equal(r2.status, 0, r2.stdout);
+    assert.ok(r2.stdout.includes('Готово к запуску'));
+  } finally {
+    fs.rmSync(dirty, { recursive: true, force: true });
+    fs.rmSync(clean, { recursive: true, force: true });
+  }
+});
