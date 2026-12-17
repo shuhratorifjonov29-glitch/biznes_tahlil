@@ -6,10 +6,15 @@
   <meta name="robots" content="noindex">
   <title>Biznes Tahlil — внедрение Битрикс24</title>
   <meta name="description" content="Внедрение Битрикс24: Telegram, Instagram и звонки в одной CRM. Бесплатная встреча — покажем, где вы теряете клиентов.">
+  <link rel="canonical" href="https://shuhratorifjonov29-glitch.github.io/biznes_tahlil/">
   <meta property="og:title" content="Сколько клиентов вы потеряли в этом месяце?">
   <meta property="og:description" content="Внедрение Битрикс24: Telegram, Instagram и звонки в одной CRM. Бесплатная встреча — покажем, где вы теряете клиентов.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/img/logo.png">
+  <meta property="og:url" content="https://shuhratorifjonov29-glitch.github.io/biznes_tahlil/">
+  <meta property="og:image" content="https://shuhratorifjonov29-glitch.github.io/biznes_tahlil/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/img/favicon.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,11 +24,16 @@
 <body>
   <header class="site-header">
     <div class="container site-header__inner">
-      <a href="index.html" class="logo"><img src="assets/img/logo.png" alt="Biznes Tahlil" height="44"></a>
+      <a href="index.html" class="logo"><img src="assets/img/logo.png" alt="Biznes Tahlil" width="186" height="44"></a>
       <nav class="nav" aria-label="Основная навигация">
         <a href="#vstrecha">Как работаем</a>
         <a href="#ceny">Цены</a>
+        <a href="#faq">Вопросы</a>
       </nav>
+      <a class="tg" href="[TELEGRAM_URL]" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l6 2 2 6 3-4 4 3z"/><path d="m9 13 12-9"/></svg>
+        <span>Написать в Telegram</span>
+      </a>
     </div>
   </header>
 
@@ -31,123 +41,227 @@
     <section class="hero">
       <div class="container hero__inner">
         <div class="hero__text">
-          <p class="eyebrow">Для собственников бизнеса</p>
+          <p class="eyebrow">Внедрение Битрикс24 · для собственников бизнеса</p>
           <h1>Сколько клиентов вы потеряли в этом месяце?</h1>
           <p class="hero__lead">Заявки приходят в Telegram, Instagram и по телефону — и часть из них тихо теряется по дороге. Соберём все каналы в одну воронку Битрикс24, и вы увидите, на каком этапе уходят клиенты.</p>
-          <a class="btn" href="#zapis">Записаться на бесплатную встречу</a>
+          <div class="hero__actions">
+            <a class="btn" href="#zapis">Записаться на бесплатную встречу</a>
+            <a class="tg tg--light" href="[TELEGRAM_URL]" target="_blank" rel="noopener">или написать в Telegram</a>
+          </div>
           <p class="hero__note">Бесплатно · интервью, разбор ваших продаж и демонстрация Битрикс24</p>
+          <p class="hero__trust"><span class="partner-pill" data-placeholder="partner-status">Официальный партнёр Битрикс24</span></p>
         </div>
 
-        <aside class="card funnel" aria-label="Ваша воронка сейчас">
-          <p class="funnel__title">Ваша воронка сейчас</p>
-          <div class="funnel__stage" style="width:100%">Обращения из всех каналов</div>
-          <p class="funnel__loss">не ответили вовремя — ?</p>
-          <div class="funnel__stage" style="width:82%">Консультация</div>
-          <p class="funnel__loss">забыли перезвонить — ?</p>
-          <div class="funnel__stage" style="width:62%">Коммерческое предложение</div>
-          <p class="funnel__loss">ушли к конкуренту — ?</p>
-          <div class="funnel__stage" style="width:42%">Оплата</div>
-          <p class="funnel__caption">В Битрикс24 вместо «?» будут цифры.</p>
-        </aside>
+        <!-- Иллюстрация. Заменить на настоящий скриншот воронки из демо-портала (обезличенный). -->
+        <figure class="funnel crm" data-placeholder="crm-screenshot" aria-label="Пример воронки продаж в Битрикс24">
+          <div class="crm__bar"><span></span><span></span><span></span><b>Сделки · Воронка продаж</b></div>
+          <div class="crm__board">
+            <div class="crm__col">
+              <p class="crm__head">Новые заявки</p>
+              <div class="crm__card"><i class="tag tag--tg">Telegram</i>Вопрос о цене</div>
+              <div class="crm__card"><i class="tag tag--ig">Instagram</i>Заявка из директа</div>
+              <div class="crm__card crm__card--alert"><i class="tag tag--ph">Звонок</i>Пропущенный звонок<em>Нет ответа</em></div>
+            </div>
+            <div class="crm__col">
+              <p class="crm__head">Консультация</p>
+              <div class="crm__card"><i class="tag tag--web">Сайт</i>Запрос с формы</div>
+              <div class="crm__card"><i class="tag tag--tg">Telegram</i>Повторное обращение</div>
+            </div>
+            <div class="crm__col">
+              <p class="crm__head">КП отправлено</p>
+              <div class="crm__card crm__card--alert"><i class="tag tag--ig">Instagram</i>Ждёт ответа<em>Нет звонка</em></div>
+            </div>
+            <div class="crm__col">
+              <p class="crm__head">Оплата</p>
+              <div class="crm__card"><i class="tag tag--ph">Звонок</i>Счёт выставлен</div>
+            </div>
+          </div>
+          <figcaption>Так выглядит воронка в Битрикс24: каждая заявка на виду, а зависшие подсвечиваются.</figcaption>
+        </figure>
       </div>
     </section>
 
-    <section id="poteri" class="section">
+    <section id="poteri" class="section section--white">
       <div class="container">
+        <p class="kicker">Знакомо?</p>
         <h2>Где теряются клиенты</h2>
-        <div class="grid">
-          <article class="card"><p class="loss-card">Ночью написали в Instagram — утром клиент уже купил у других</p></article>
-          <article class="card"><p class="loss-card">Менеджер уволился — клиенты ушли вместе с его телефоном</p></article>
-          <article class="card"><p class="loss-card">Обещали перезвонить — и забыли</p></article>
-          <article class="card"><p class="loss-card">Сколько заявок пришло и сколько из них купили — никто точно не знает</p></article>
+        <div class="grid chats">
+          <article class="chat">
+            <p class="chat__meta">Instagram · 23:47</p>
+            <p class="bubble">Здравствуйте! Сколько стоит и есть ли в наличии?</p>
+            <p class="chat__loss">Ночью написали в Instagram — утром клиент уже купил у других</p>
+          </article>
+          <article class="chat">
+            <p class="chat__meta">Личный Telegram менеджера</p>
+            <p class="bubble">Здравствуйте, вы мне так и не ответили</p>
+            <p class="chat__loss">Менеджер уволился — клиенты ушли вместе с его телефоном</p>
+          </article>
+          <article class="chat">
+            <p class="chat__meta">Telegram · пятница</p>
+            <p class="bubble">Жду звонка, как договаривались</p>
+            <p class="chat__loss">Обещали перезвонить — и забыли</p>
+          </article>
+          <article class="chat">
+            <p class="chat__meta">Собственник · вопрос отделу продаж</p>
+            <p class="bubble bubble--own">Сколько заявок было за месяц?</p>
+            <p class="chat__loss">Сколько заявок пришло и сколько из них купили — никто точно не знает</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <section id="poluchite" class="section">
-      <div class="container">
-        <h2>Что вы получите</h2>
-        <p class="section__sub">Все каналы — в одной CRM Битрикс24</p>
-        <ul class="grid channels">
-          <li class="card channel"><svg class="channel__icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l6 2 2 6 3-4 4 3z"/><path d="m9 13 12-9"/></svg><span>Telegram</span></li>
-          <li class="card channel"><svg class="channel__icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.5"/><circle cx="17" cy="7" r=".6"/></svg><span>Instagram</span></li>
-          <li class="card channel"><svg class="channel__icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg><span>Телефония</span></li>
-          <li class="card channel"><svg class="channel__icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M7 14h6"/></svg><span>Сайт и формы</span></li>
-        </ul>
-        <ul class="benefits">
-          <li>Воронка и отчёты для собственника: видно, на каком этапе уходят клиенты</li>
-          <li>Всё под рукой с телефона</li>
-        </ul>
+    <section id="poluchite" class="section section--tint">
+      <div class="container split">
+        <div>
+          <p class="kicker">Решение</p>
+          <h2>Что вы получите</h2>
+          <p class="section__sub">Все каналы — в одной CRM Битрикс24</p>
+          <ul class="benefits">
+            <li>Воронка и отчёты для собственника: видно, на каком этапе уходят клиенты</li>
+            <li>Всё под рукой с телефона</li>
+            <li>Для крупных компаний — Энтерпрайз и интеграция с 1С</li>
+          </ul>
+        </div>
+        <div class="hub">
+          <ul class="grid channels">
+            <li class="channel"><svg class="channel__icon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l6 2 2 6 3-4 4 3z"/><path d="m9 13 12-9"/></svg><span>Telegram</span></li>
+            <li class="channel"><svg class="channel__icon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.5"/><circle cx="17" cy="7" r=".6"/></svg><span>Instagram</span></li>
+            <li class="channel"><svg class="channel__icon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg><span>Телефония</span></li>
+            <li class="channel"><svg class="channel__icon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M7 14h6"/></svg><span>Сайт и формы</span></li>
+          </ul>
+          <div class="hub__arrow" aria-hidden="true"></div>
+          <div class="hub__crm">
+            <p class="hub__title">CRM Битрикс24</p>
+            <p>Единая база клиентов, воронка сделок и отчёты</p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section id="vstrecha" class="section">
+    <section id="vstrecha" class="section section--white">
+      <!-- этапы после встречи ждут подтверждения партнёрами -->
       <div class="container">
-        <h2>Как проходит бесплатная встреча</h2>
-        <ol class="steps">
-          <li class="card"><h3>Интервью</h3><p>Как к вам приходят клиенты и кто с ними работает</p></li>
-          <li class="card"><h3>Разбор</h3><p>Где именно теряются заявки и почему</p></li>
-          <li class="card"><h3>Демонстрация Битрикс24</h3><p>Показываем на ваших процессах, а не на абстрактном примере</p></li>
-        </ol>
+        <p class="kicker">Как мы работаем</p>
+        <h2>От бесплатной встречи до работающей CRM</h2>
+        <div class="timeline">
+          <div class="phase phase--meeting">
+            <p class="phase__label">Бесплатная встреча</p>
+            <ol>
+              <li><h3>Интервью</h3><p>Как к вам приходят клиенты и кто с ними работает</p></li>
+              <li><h3>Разбор</h3><p>Где именно теряются заявки и почему</p></li>
+              <li><h3>Демонстрация Битрикс24</h3><p>Показываем на ваших процессах, а не на абстрактном примере</p></li>
+            </ol>
+          </div>
+          <div class="phase phase--work">
+            <p class="phase__label">Внедрение</p>
+            <ol>
+              <li><h3>План и коммерческое предложение</h3><p>Что настраиваем, в каком порядке и сколько это стоит</p></li>
+              <li><h3>Внедрение</h3><p>Подключаем каналы, настраиваем воронку и отчёты</p></li>
+              <li><h3>Обучение и поддержка</h3><p>Учим команду и остаёмся на связи после запуска</p></li>
+            </ol>
+          </div>
+        </div>
         <a class="btn" href="#zapis">Записаться на бесплатную встречу</a>
       </div>
     </section>
 
-    <section id="dalshe" class="section">
-      <!-- процесс ждёт подтверждения партнёрами -->
-      <div class="container">
-        <h2>Что после встречи</h2>
-        <ol class="steps steps--next">
-          <li class="card"><h3>План и коммерческое предложение</h3></li>
-          <li class="card"><h3>Внедрение</h3></li>
-          <li class="card"><h3>Обучение и поддержка</h3></li>
-        </ol>
-      </div>
-    </section>
-
-    <section id="kejsy" class="section" hidden>
+    <section id="kejsy" class="section section--tint" hidden>
       <div class="container">
         <h2>Кейсы</h2>
         <ul class="grid"></ul>
       </div>
     </section>
 
-    <section id="ceny" class="section">
-      <div class="container">
-        <h2>Официальный партнёр Битрикс24</h2>
-        <div data-placeholder="partner-badge" class="partner-badge">[ЗНАЧОК ПАРТНЁРА]</div>
-        <p class="price-line">Тарифы Битрикс24 — от 288 000 сум/мес</p>
-        <p class="price-note"><a href="https://www.bitrix24.uz/prices/" target="_blank" rel="noopener">Все тарифы, актуальные цены и акции — на bitrix24.uz</a></p>
-        <p class="price-enterprise">Для крупных компаний — Энтерпрайз и интеграция с 1С, обсудим отдельно.</p>
+    <section id="ceny" class="section section--tint">
+      <div class="container split split--top">
+        <div>
+          <p class="kicker">Партнёрство</p>
+          <h2>Официальный партнёр Битрикс24</h2>
+          <div data-placeholder="partner-badge" class="partner-badge">[ЗНАЧОК ПАРТНЁРА]</div>
+          <p class="partner-facts" data-placeholder="partner-facts">[ФАКТЫ: число внедрений, год партнёрства, статус]</p>
+        </div>
+        <div class="price-card">
+          <p class="price-card__label">Лицензия</p>
+          <p class="price-line">Тарифы Битрикс24 — от 288 000 сум/мес</p>
+          <p class="price-card__label">Внедрение</p>
+          <p class="price-impl">Стоимость внедрения рассчитаем на встрече — бесплатно</p>
+          <p class="price-note"><a href="https://www.bitrix24.uz/prices/" target="_blank" rel="noopener">Все тарифы, актуальные цены и акции — на bitrix24.uz</a></p>
+          <p class="price-enterprise">Для крупных компаний — Энтерпрайз и интеграция с 1С, обсудим отдельно.</p>
+        </div>
       </div>
     </section>
 
-    <section id="zapis" class="section">
-      <div class="container">
-        <h2>Запишитесь на бесплатную встречу</h2>
-        <p class="section__sub">Интервью, разбор ваших продаж и демонстрация Битрикс24</p>
-        <div class="crm-form">
-          <script data-b24-form="inline/5/0ge360" data-b24-form-telemetry-sign="v1:5:site.1f204a1651b6e5dc4aa73c6083b846f951a9145c5512b0d64996c410b9292f6c" data-skip-moving="true">
-            (function(w,d,u){
-              var s=d.createElement('script');s.async=true;s.src=u+'?'+(Date.now()/180000|0);
-              var h=d.getElementsByTagName('script')[0];h.parentNode.insertBefore(s,h);
-            })(window,document,'https://cdn-ru.bitrix24.uz/b37667280/crm/form/loader_5.js');
-          </script>
+    <section id="faq" class="section section--white">
+      <!-- ответы ждут подтверждения партнёрами -->
+      <div class="container narrow">
+        <h2>Частые вопросы</h2>
+        <details>
+          <summary>Встреча правда бесплатная?</summary>
+          <p>Да. Вы ничего не платите и ни к чему не обязываетесь. На встрече разберём, где теряются заявки, и покажем, как это решается в Битрикс24.</p>
+        </details>
+        <details>
+          <summary>Сколько стоит внедрение?</summary>
+          <p>Лицензия Битрикс24 оплачивается по тарифам вендора — от 288 000 сум/мес. Стоимость нашей работы зависит от задач, поэтому мы называем её после встречи, в коммерческом предложении.</p>
+        </details>
+        <details>
+          <summary>Сколько длится внедрение?</summary>
+          <p>Зависит от задач: подключить каналы и настроить воронку — быстрее, автоматизировать процессы и связать с 1С — дольше. Точный срок назовём в плане после встречи.</p>
+        </details>
+        <details>
+          <summary>Работаете с 1С?</summary>
+          <p>Да, настраиваем обмен данными между 1С и Битрикс24. Детали обсудим на встрече.</p>
+        </details>
+        <details>
+          <summary>У нас уже есть база клиентов. Что с ней будет?</summary>
+          <p>Обсудим перенос базы в Битрикс24 на встрече, чтобы история клиентов не потерялась.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="zapis" class="section section--dark">
+      <div class="container split split--top">
+        <div class="zapis__text">
+          <h2>Запишитесь на бесплатную встречу</h2>
+          <p class="section__sub">Интервью, разбор ваших продаж и демонстрация Битрикс24</p>
+          <ul class="next">
+            <li>Оставьте имя и телефон</li>
+            <li>Мы свяжемся и договоримся о времени</li>
+            <li>На встрече покажем, где теряются ваши клиенты</li>
+          </ul>
+          <p class="fallback">Удобнее написать? <a href="[TELEGRAM_URL]" target="_blank" rel="noopener">[TELEGRAM]</a></p>
         </div>
-        <p class="consent">Нажимая кнопку, вы соглашаетесь на обработку персональных данных — <a href="policy.html">политика</a>.</p>
-        <p class="fallback">Или напишите нам в Telegram: <a href="[TELEGRAM_URL]">[TELEGRAM]</a></p>
+        <div>
+          <div class="crm-form">
+            <script data-b24-form="inline/5/0ge360" data-b24-form-telemetry-sign="v1:5:site.1f204a1651b6e5dc4aa73c6083b846f951a9145c5512b0d64996c410b9292f6c" data-skip-moving="true">
+              (function(w,d,u){
+                var s=d.createElement('script');s.async=true;s.src=u+'?'+(Date.now()/180000|0);
+                var h=d.getElementsByTagName('script')[0];h.parentNode.insertBefore(s,h);
+              })(window,document,'https://cdn-ru.bitrix24.uz/b37667280/crm/form/loader_5.js');
+            </script>
+          </div>
+          <p class="consent">Нажимая кнопку, вы соглашаетесь на обработку персональных данных — <a href="policy.html">политика</a>.</p>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container site-footer__inner">
-      <a href="index.html" class="logo"><img src="assets/img/logo.png" alt="Biznes Tahlil" height="32"></a>
-      <span>[ТЕЛЕФОН]</span>
-      <span>[TELEGRAM]</span>
-      <span>© 2026 Biznes Tahlil</span>
-      <a href="policy.html">Политика обработки персональных данных</a>
+      <a href="index.html" class="logo"><img src="assets/img/logo.png" alt="Biznes Tahlil" width="136" height="32"></a>
+      <div class="site-footer__contacts">
+        <span>[ТЕЛЕФОН]</span>
+        <a href="[TELEGRAM_URL]" target="_blank" rel="noopener">[TELEGRAM]</a>
+      </div>
+      <div class="site-footer__legal">
+        <span>© 2026 Biznes Tahlil</span>
+        <a href="policy.html">Политика обработки персональных данных</a>
+      </div>
     </div>
   </footer>
+
+  <div class="sticky-cta" hidden>
+    <a class="btn" href="#zapis">Записаться на бесплатную встречу</a>
+  </div>
+  <script src="assets/js/sticky-cta.js" defer></script>
 </body>
 </html>

@@ -59,14 +59,14 @@ test('CTA shows focus outline', async () => withPage(DESKTOP, async (p) => {
     const s = getComputedStyle(e);
     return { style: s.outlineStyle, width: s.outlineWidth, color: s.outlineColor };
   });
-  assert.deepEqual(o, { style: 'solid', width: '3px', color: 'rgb(79, 59, 201)' });
+  assert.deepEqual(o, { style: 'solid', width: '3px', color: 'rgb(158, 140, 242)' });
 }));
 test('content sections in spec order', async () => withPage(DESKTOP, async (p) => {
   const ids = await p.$$eval('main > section[id]', s => s.map(x => x.id));
-  assert.deepEqual(ids.slice(0, 5), ['poteri', 'poluchite', 'vstrecha', 'dalshe', 'kejsy']);
+  assert.deepEqual(ids, ['poteri', 'poluchite', 'vstrecha', 'kejsy', 'ceny', 'faq', 'zapis']);
 }));
 test('meeting has three steps in order', async () => withPage(DESKTOP, async (p) => {
-  const steps = await p.$$eval('#vstrecha ol > li h3', h => h.map(x => x.textContent.trim()));
+  const steps = await p.$$eval('#vstrecha .phase--meeting li h3', h => h.map(x => x.textContent.trim()));
   assert.deepEqual(steps, ['Интервью', 'Разбор', 'Демонстрация Битрикс24']);
 }));
 test('cases block exists but is hidden', async () => withPage(DESKTOP, async (p) => {
@@ -90,12 +90,10 @@ test('header logo is 44px tall on desktop', async () => withPage(DESKTOP, async 
   const b = await p.locator('.site-header .logo img').boundingBox();
   assert.ok(b.height <= 48, 'logo height ' + b.height);
 }));
-test('header nav does not wrap at 360px', async () => withPage({ width: 360, height: 780 }, async (p) => {
-  const ys = await p.$$eval('.site-header .nav a', as => as.map(a => Math.round(a.getBoundingClientRect().top)));
-  assert.ok(ys.length >= 2);
-  assert.equal(new Set(ys).size, 1, 'nav tops ' + ys);
-  const hs = await p.$$eval('.site-header .nav a', as => as.map(a => [a.getBoundingClientRect().height, parseFloat(getComputedStyle(a).lineHeight)]));
-  for (const [h, lh] of hs) assert.ok(h <= lh * 1.5, 'nav link wrapped');
+test('header fits one row at 360px with a Telegram button', async () => withPage({ width: 360, height: 780 }, async (p) => {
+  const h = await p.locator('.site-header').boundingBox();
+  assert.ok(h.height <= 72, 'header height ' + h.height);
+  assert.ok(await p.locator('.site-header .tg').isVisible());
 }));
 test('4-card grids are 2x2 on desktop', async () => withPage(DESKTOP, async (p) => {
   for (const sel of ['#poteri .grid > *', '#poluchite .grid > *']) {
@@ -108,10 +106,6 @@ test('4-card grids are 2x2 on desktop', async () => withPage(DESKTOP, async (p) 
 test('smooth scroll is disabled for reduced motion', async () => withPage(DESKTOP, async (p) => {
   await p.emulateMedia({ reducedMotion: 'reduce' });
   assert.equal(await p.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior), 'auto');
-}));
-test('pricing sits between cases and signup', async () => withPage(DESKTOP, async (p) => {
-  const ids = await p.$$eval('main > section[id]', s => s.map(x => x.id));
-  assert.deepEqual(ids.slice(4), ['kejsy', 'ceny', 'zapis']);
 }));
 test('form section has a visible Telegram fallback', async () => withPage(DESKTOP, async (p) => {
   assert.ok(await p.locator('#zapis .fallback a').isVisible());
@@ -172,7 +166,7 @@ test('meta and social preview are set', async () => withPage(DESKTOP, async (p) 
   assert.equal(await m('property="og:title"'), 'Сколько клиентов вы потеряли в этом месяце?');
   assert.ok((await m('property="og:description"')).includes('Битрикс24'));
   assert.equal(await m('property="og:type"'), 'website');
-  assert.match(await m('property="og:image"'), /logo\.png$/);
+  assert.match(await m('property="og:image"'), /^https:\/\/.+\/og\.png$/);
   assert.ok(await p.getAttribute('link[rel="icon"]', 'href'));
 }));
 test('policy page has favicon and description', async () => {
@@ -202,4 +196,30 @@ test('check-launch flags a robots noindex meta', () => {
     assert.equal(r.status, 1);
     assert.match(r.stdout, /noindex/);
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('hero says it is Bitrix24 implementation', async () => withPage(DESKTOP, async (p) => {
+  assert.ok((await p.textContent('.hero .eyebrow')).includes('Внедрение Битрикс24'));
+}));
+test('pricing explains implementation cost', async () => withPage(DESKTOP, async (p) => {
+  assert.ok((await p.innerText('#ceny')).includes('Стоимость внедрения рассчитаем на встрече'));
+}));
+test('faq has five questions that open', async () => withPage(DESKTOP, async (p) => {
+  assert.equal(await p.locator('#faq details').count(), 5);
+  await p.locator('#faq summary').first().click();
+  assert.ok(await p.locator('#faq details').first().evaluate(d => d.open));
+}));
+test('sticky CTA appears on phone after scrolling past the hero', async () => withPage({ width: 375, height: 812 }, async (p) => {
+  assert.equal(await p.locator('.sticky-cta').isVisible(), false);
+  await p.locator('#poluchite').scrollIntoViewIfNeeded();
+  await p.waitForTimeout(300);
+  assert.equal(await p.locator('.sticky-cta').isVisible(), true);
+  await p.locator('#zapis').scrollIntoViewIfNeeded();
+  await p.waitForTimeout(300);
+  assert.equal(await p.locator('.sticky-cta').isVisible(), false);
+}));
+test('social image exists and is 1200x630', () => {
+  const b = fs.readFileSync(path.join(__dirname, '..', 'site', 'assets', 'img', 'og.png'));
+  assert.equal(b.readUInt32BE(16), 1200);
+  assert.equal(b.readUInt32BE(20), 630);
 });
