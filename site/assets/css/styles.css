@@ -122,3 +122,68 @@ a { color: var(--accent); }
   .hero { padding: 72px 0 80px; }
   .hero__inner { grid-template-columns: 1fr 440px; gap: 56px; }
 }
+
+/* Контентные секции */
+.section h2 {
+  margin: 0 0 16px;
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -.02em;
+}
+.section__sub { margin: 0 0 32px; font-size: 18px; color: var(--ink-2); }
+.section .grid + .benefits, .section .grid { margin-top: 32px; }
+.section__sub + .grid { margin-top: 0; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  list-style: none;
+  padding: 0;
+}
+.loss-card { margin: 0; font-weight: 600; font-size: 18px; }
+.loss-card::before {
+  content: "";
+  display: block;
+  width: 32px;
+  height: 4px;
+  margin-bottom: 16px;
+  border-radius: 2px;
+  background: var(--loss);
+}
+.channel { display: flex; align-items: center; gap: 16px; font-weight: 600; }
+.channel__icon { flex: none; padding: 10px; width: 48px; height: 48px; border-radius: 12px; background: var(--lav); color: var(--ink); }
+.benefits { margin: 32px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; font-size: 18px; }
+.benefits li { padding-left: 28px; position: relative; }
+.benefits li::before { content: "✓"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin: 32px 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.steps li { counter-increment: step; }
+.steps li::before {
+  content: counter(step);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-bottom: 16px;
+  border-radius: 50%;
+  background: var(--lav);
+  color: var(--ink);
+  font-weight: 700;
+}
+.steps h3 { margin: 0 0 8px; font-size: 20px; font-weight: 700; }
+.steps p { margin: 0; color: var(--ink-2); }
+.steps--next { margin-bottom: 0; }
+.section[hidden] { display: none; }
+
+@media (min-width: 900px) {
+  .section { padding: 96px 0; }
+}

@@ -57,3 +57,18 @@ test('CTA shows focus outline', async () => withPage(DESKTOP, async (p) => {
   });
   assert.deepEqual(o, { style: 'solid', width: '3px', color: 'rgb(79, 59, 201)' });
 }));
+test('content sections in spec order', async () => withPage(DESKTOP, async (p) => {
+  const ids = await p.$$eval('main > section[id]', s => s.map(x => x.id));
+  assert.deepEqual(ids.slice(0, 5), ['poteri', 'poluchite', 'vstrecha', 'dalshe', 'kejsy']);
+}));
+test('meeting has three steps in order', async () => withPage(DESKTOP, async (p) => {
+  const steps = await p.$$eval('#vstrecha ol > li h3', h => h.map(x => x.textContent.trim()));
+  assert.deepEqual(steps, ['Интервью', 'Разбор', 'Демонстрация Битрикс24']);
+}));
+test('cases block exists but is hidden', async () => withPage(DESKTOP, async (p) => {
+  assert.equal(await p.locator('#kejsy').isHidden(), true);
+}));
+test('channels list names all four channels', async () => withPage(DESKTOP, async (p) => {
+  const t = await p.innerText('#poluchite');
+  for (const c of ['Telegram', 'Instagram', 'Телефония', 'Сайт и формы']) assert.ok(t.includes(c), c);
+}));
