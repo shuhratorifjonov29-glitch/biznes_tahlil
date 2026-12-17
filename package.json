@@ -1,0 +1,1 @@
+{"name":"biznes-tahlil-landing","private":true,"scripts":{"test":"node --test tests/*.test.cjs","check:launch":"node tests/check-launch.cjs"}}
