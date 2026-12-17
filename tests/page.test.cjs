@@ -12,6 +12,7 @@ async function withPage(viewport, fn) {
   try {
     const page = await browser.newPage({ viewport });
     await page.route(/fonts\.(googleapis|gstatic)\.com/, r => r.abort());
+    await page.route(/bitrix24\.uz/, r => r.abort());
     const resp = await page.goto(server.url + '/index.html');
     assert.equal(resp.status(), 200);
     await fn(page);
@@ -178,3 +179,8 @@ test('policy page has favicon and description', async () => {
   assert.match(html, /<meta name="description" content="[^"]+персональных данных/);
   assert.ok(fs.existsSync(path.join(__dirname, '..', 'site', 'assets', 'img', 'favicon.png')));
 });
+
+test('signup section embeds the Bitrix24 CRM form', async () => withPage(DESKTOP, async (p) => {
+  assert.equal(await p.locator('#zapis .crm-form script[data-b24-form="inline/5/0ge360"]').count(), 1);
+  assert.equal(await p.locator('#zapis [data-placeholder]').count(), 0);
+}));

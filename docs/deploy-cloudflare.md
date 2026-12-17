@@ -25,7 +25,6 @@ npm run check:launch
 
 `npm run check:launch` обязан завершиться с кодом 0 (напишет «Готово к запуску»). Сейчас он завершается с кодом 1, потому что в `site/` остались заглушки:
 
-- код CRM-формы Битрикс24 (`data-placeholder="crm-form"`, `[CRM-ФОРМА БИТРИКС24]`);
 - значок партнёра (`data-placeholder="partner-badge"`, `[ЗНАЧОК ПАРТНЁРА]`);
 - ссылка и ник Telegram (`[TELEGRAM_URL]`, `[TELEGRAM]`);
 - телефон (`[ТЕЛЕФОН]`);
