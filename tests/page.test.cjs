@@ -11,7 +11,9 @@ async function withPage(viewport, fn) {
   const browser = await chromium.launch();
   try {
     const page = await browser.newPage({ viewport });
-    await page.goto(server.url + '/index.html');
+    await page.route(/fonts\.(googleapis|gstatic)\.com/, r => r.abort());
+    const resp = await page.goto(server.url + '/index.html');
+    assert.equal(resp.status(), 200);
     await fn(page);
   } finally {
     await browser.close();
@@ -43,8 +45,15 @@ test('on phone the funnel card comes after the CTA', async () => withPage({ widt
   assert.ok(funnel.y > cta.y);
 }));
 test('CTA shows focus outline', async () => withPage(DESKTOP, async (p) => {
-  await p.keyboard.press('Tab');
-  await p.locator('.hero a.btn').focus();
-  const o = await p.locator('.hero a.btn').evaluate(e => getComputedStyle(e).outlineStyle);
-  assert.notEqual(o, 'none');
+  let focused = false;
+  for (let i = 0; i < 20 && !focused; i++) {
+    await p.keyboard.press('Tab');
+    focused = await p.evaluate(() => document.activeElement.matches('.hero a.btn'));
+  }
+  assert.ok(focused, 'CTA reachable by Tab');
+  const o = await p.locator('.hero a.btn').evaluate(e => {
+    const s = getComputedStyle(e);
+    return { style: s.outlineStyle, width: s.outlineWidth, color: s.outlineColor };
+  });
+  assert.deepEqual(o, { style: 'solid', width: '3px', color: 'rgb(79, 59, 201)' });
 }));

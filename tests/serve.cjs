@@ -12,9 +12,11 @@ const MIME = {
 function startServer(root) {
   const base = path.resolve(root);
   const server = http.createServer((req, res) => {
-    const pathname = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+    let pathname;
+    try { pathname = decodeURIComponent(new URL(req.url, 'http://x').pathname); }
+    catch { res.writeHead(400); return res.end(); }
     let file = path.join(base, pathname.endsWith('/') ? pathname + 'index.html' : pathname);
-    if (!file.startsWith(base)) { res.writeHead(403); return res.end(); }
+    if (file !== base && !file.startsWith(base + path.sep)) { res.writeHead(403); return res.end(); }
     fs.readFile(file, (err, data) => {
       if (err) { res.writeHead(404); return res.end('Not found'); }
       res.writeHead(200, { 'Content-Type': MIME[path.extname(file)] || 'application/octet-stream' });
