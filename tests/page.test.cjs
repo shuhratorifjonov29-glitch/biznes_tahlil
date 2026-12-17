@@ -125,3 +125,20 @@ test('check-launch flags placeholders and passes clean pages', () => {
     fs.rmSync(clean, { recursive: true, force: true });
   }
 });
+
+test('meta and social preview are set', async () => withPage(DESKTOP, async (p) => {
+  const m = n => p.getAttribute(`meta[${n}]`, 'content');
+  assert.ok((await m('name="description"')).includes('Битрикс24'));
+  assert.equal(await m('property="og:title"'), 'Сколько клиентов вы потеряли в этом месяце?');
+  assert.ok((await m('property="og:description"')).includes('Битрикс24'));
+  assert.equal(await m('property="og:type"'), 'website');
+  assert.match(await m('property="og:image"'), /logo\.png$/);
+  assert.ok(await p.getAttribute('link[rel="icon"]', 'href'));
+}));
+test('policy page has favicon and description', async () => {
+  const fs = require('node:fs');
+  const html = fs.readFileSync(path.join(__dirname, '..', 'site', 'policy.html'), 'utf8');
+  assert.match(html, /<link rel="icon" href="assets\/img\/favicon\.png"/);
+  assert.match(html, /<meta name="description" content="[^"]+персональных данных/);
+  assert.ok(fs.existsSync(path.join(__dirname, '..', 'site', 'assets', 'img', 'favicon.png')));
+});
