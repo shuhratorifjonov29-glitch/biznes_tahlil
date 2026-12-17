@@ -19,6 +19,7 @@ for (const file of walk(root)) {
   const rel = path.relative(process.cwd(), file);
   html.split('\n').forEach((line, i) => {
     for (const m of line.matchAll(/data-placeholder\b(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+)))?/g)) findings.push(`${rel}:${i + 1}: data-placeholder=${m[1] ?? m[2] ?? m[3] ?? ''}`);
+    if (/<meta[^>]*name=["']robots["'][^>]*noindex/i.test(line)) findings.push(`${rel}:${i + 1}: noindex (убрать перед запуском)`);
     for (const m of line.matchAll(TEXT)) findings.push(`${rel}:${i + 1}: ${m[0]}`);
   });
 }

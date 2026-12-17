@@ -1,6 +1,9 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('node:path');
+const fs = require('node:fs');
+const os = require('node:os');
+const { spawnSync } = require('node:child_process');
 const { chromium } = require('playwright');
 const { startServer } = require('./serve.cjs');
 
@@ -119,7 +122,7 @@ test('consent line links to policy page that loads', async () => withPage(DESKTO
   await p.waitForURL(/policy\.html$/);
   assert.ok((await p.textContent('h1')).includes('Политика'));
   assert.equal(await p.getAttribute('html', 'lang'), 'ru');
-  assert.equal(await p.getAttribute('.logo', 'href'), '/');
+  assert.equal(await p.getAttribute('.logo', 'href'), 'index.html');
 }));
 test('footer has policy link and copyright', async () => withPage(DESKTOP, async (p) => {
   const t = await p.innerText('footer');
@@ -127,8 +130,8 @@ test('footer has policy link and copyright', async () => withPage(DESKTOP, async
   assert.ok(await p.locator('footer a[href="policy.html"]').count() >= 1);
 }));
 test('check-launch flags placeholders and passes clean pages', () => {
-  const fs = require('node:fs'), os = require('node:os');
-  const { spawnSync } = require('node:child_process');
+
+
   const script = path.join(__dirname, 'check-launch.cjs');
   const mk = (html) => {
     const d = fs.mkdtempSync(path.join(os.tmpdir(), 'launch-'));
@@ -173,7 +176,7 @@ test('meta and social preview are set', async () => withPage(DESKTOP, async (p) 
   assert.ok(await p.getAttribute('link[rel="icon"]', 'href'));
 }));
 test('policy page has favicon and description', async () => {
-  const fs = require('node:fs');
+
   const html = fs.readFileSync(path.join(__dirname, '..', 'site', 'policy.html'), 'utf8');
   assert.match(html, /<link rel="icon" href="assets\/img\/favicon\.png"/);
   assert.match(html, /<meta name="description" content="[^"]+персональных данных/);
@@ -184,3 +187,19 @@ test('signup section embeds the Bitrix24 CRM form', async () => withPage(DESKTOP
   assert.equal(await p.locator('#zapis .crm-form script[data-b24-form="inline/5/0ge360"]').count(), 1);
   assert.equal(await p.locator('#zapis [data-placeholder]').count(), 0);
 }));
+
+test('no root-absolute links (site must work under a GitHub Pages subpath)', async () => {
+  for (const f of ['site/index.html', 'site/policy.html']) {
+    const html = fs.readFileSync(f, 'utf8');
+    assert.equal((html.match(/(?:href|src)="\/(?!\/)/g) || []).length, 0, f);
+  }
+});
+test('check-launch flags a robots noindex meta', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cl-noindex-'));
+  try {
+    fs.writeFileSync(path.join(dir, 'a.html'), '<meta name="robots" content="noindex">');
+    const r = spawnSync('node', ['tests/check-launch.cjs', dir], { encoding: 'utf8' });
+    assert.equal(r.status, 1);
+    assert.match(r.stdout, /noindex/);
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});
