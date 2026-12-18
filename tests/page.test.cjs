@@ -227,7 +227,7 @@ test('social image exists and is 1200x630', () => {
 const UZ = 'uz/index.html';
 test('uzbek page: language, headline and same structure', async () => withPage(DESKTOP, async (p) => {
   assert.equal(await p.getAttribute('html', 'lang'), 'uz');
-  assert.equal((await p.textContent('h1')).trim(), 'Shu oy nechta mijozni yoʻqotdingiz?');
+  assert.equal((await p.textContent('h1')).trim(), 'Şu oy neçta mijozni yöqotdingiz?');
   const ids = await p.$$eval('main > section[id]', s => s.map(x => x.id));
   assert.deepEqual(ids, ['poteri', 'poluchite', 'vstrecha', 'kejsy', 'ceny', 'faq', 'zapis']);
   const hrefs = await p.$$eval('a.btn', as => as.map(a => a.getAttribute('href')));
@@ -262,3 +262,9 @@ test('uzbek social image exists and is 1200x630', () => {
   assert.equal(b.readUInt32BE(16), 1200);
   assert.equal(b.readUInt32BE(20), 630);
 });
+
+test('uzbek page uses the new Latin letters (ö ğ ş ç), not oʻ gʻ sh ch', async () => withPage(DESKTOP, async (p) => {
+  const t = await p.evaluate(() => document.title + ' ' + document.body.innerText);
+  assert.equal((t.match(/\S*(?:ʻ|‘|sh|ch)\S*/gi) || []).join(' '), '');
+  for (const ch of ['ö', 'ğ', 'ş', 'ç']) assert.ok(t.includes(ch), ch);
+}, UZ));
