@@ -9,14 +9,14 @@ const { startServer } = require('./serve.cjs');
 
 const DESKTOP = { width: 1280, height: 800 };
 
-async function withPage(viewport, fn) {
+async function withPage(viewport, fn, file = 'index.html') {
   const server = await startServer(path.join(__dirname, '..', 'site'));
   const browser = await chromium.launch();
   try {
     const page = await browser.newPage({ viewport });
     await page.route(/fonts\.(googleapis|gstatic)\.com/, r => r.abort());
     await page.route(/bitrix24\.uz/, r => r.abort());
-    const resp = await page.goto(server.url + '/index.html');
+    const resp = await page.goto(server.url + '/' + file);
     assert.equal(resp.status(), 200);
     await fn(page);
   } finally {
@@ -183,7 +183,7 @@ test('signup section embeds the Bitrix24 CRM form', async () => withPage(DESKTOP
 }));
 
 test('no root-absolute links (site must work under a GitHub Pages subpath)', async () => {
-  for (const f of ['site/index.html', 'site/policy.html']) {
+  for (const f of ['site/index.html', 'site/policy.html', 'site/uz/index.html', 'site/uz/policy.html']) {
     const html = fs.readFileSync(f, 'utf8');
     assert.equal((html.match(/(?:href|src)="\/(?!\/)/g) || []).length, 0, f);
   }
@@ -220,6 +220,45 @@ test('sticky CTA appears on phone after scrolling past the hero', async () => wi
 }));
 test('social image exists and is 1200x630', () => {
   const b = fs.readFileSync(path.join(__dirname, '..', 'site', 'assets', 'img', 'og.png'));
+  assert.equal(b.readUInt32BE(16), 1200);
+  assert.equal(b.readUInt32BE(20), 630);
+});
+
+const UZ = 'uz/index.html';
+test('uzbek page: language, headline and same structure', async () => withPage(DESKTOP, async (p) => {
+  assert.equal(await p.getAttribute('html', 'lang'), 'uz');
+  assert.equal((await p.textContent('h1')).trim(), 'Shu oy nechta mijozni yoʻqotdingiz?');
+  const ids = await p.$$eval('main > section[id]', s => s.map(x => x.id));
+  assert.deepEqual(ids, ['poteri', 'poluchite', 'vstrecha', 'kejsy', 'ceny', 'faq', 'zapis']);
+  const hrefs = await p.$$eval('a.btn', as => as.map(a => a.getAttribute('href')));
+  assert.deepEqual([...new Set(hrefs)], ['#zapis']);
+  assert.equal(await p.locator('#faq details').count(), 5);
+}, UZ));
+test('uzbek page has no Cyrillic text', async () => withPage(DESKTOP, async (p) => {
+  const t = await p.evaluate(() => document.body.innerText);
+  assert.equal((t.match(/[\u0400-\u04FF]+/g) || []).join(' '), '');
+}, UZ));
+test('uzbek page assets load from the parent folder', async () => withPage(DESKTOP, async (p) => {
+  assert.equal(await p.evaluate(() => getComputedStyle(document.body).backgroundColor), 'rgb(246, 245, 251)');
+  assert.ok(await p.locator('header img').evaluate(i => i.complete && i.naturalWidth > 0));
+}, UZ));
+test('language switcher links both ways', async () => withPage(DESKTOP, async (p) => {
+  await p.locator('.lang a[hreflang="uz"]').click();
+  await p.waitForURL(/\/uz\/index\.html$/);
+  assert.equal(await p.getAttribute('html', 'lang'), 'uz');
+  await p.locator('.lang a[hreflang="ru"]').click();
+  await p.waitForURL(/\/index\.html$/);
+  assert.equal(await p.getAttribute('html', 'lang'), 'ru');
+}));
+test('header with language switcher fits one row at 360px on both languages', async () => {
+  for (const f of ['index.html', UZ]) await withPage({ width: 360, height: 780 }, async (p) => {
+    const h = await p.locator('.site-header').boundingBox();
+    assert.ok(h.height <= 72, f + ' header height ' + h.height);
+    assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), 360);
+  }, f);
+});
+test('uzbek social image exists and is 1200x630', () => {
+  const b = fs.readFileSync(path.join(__dirname, '..', 'site', 'assets', 'img', 'og-uz.png'));
   assert.equal(b.readUInt32BE(16), 1200);
   assert.equal(b.readUInt32BE(20), 630);
 });

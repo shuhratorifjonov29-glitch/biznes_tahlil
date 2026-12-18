@@ -29,7 +29,8 @@ npm run check:launch
 - статус партнёра в первом экране (`data-placeholder="partner-status"` — проверить формулировку и снять атрибут);
 - факты о партнёрстве (`data-placeholder="partner-facts"`, `[ФАКТЫ: …]`);
 - скриншот воронки из демо-портала вместо иллюстрации (`data-placeholder="crm-screenshot"`);
-- запрет индексации `noindex` в обеих страницах;
+- запрет индексации `noindex` во всех страницах;
+- узбекская версия `site/uz/`: вычитка носителем языка (`data-placeholder="uz-review"`), отдельная CRM-форма на узбекском (`data-placeholder="crm-form-uz"`), текст политики `[SIYOSAT MATNI — YURISTDAN]`;
 - ссылка и ник Telegram (`[TELEGRAM_URL]`, `[TELEGRAM]`);
 - телефон (`[ТЕЛЕФОН]`);
 - текст политики обработки персональных данных от юриста (`[ТЕКСТ ПОЛИТИКИ — ОТ ЮРИСТА]` в `site/policy.html`).
